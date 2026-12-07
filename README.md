@@ -1,80 +1,30 @@
-# AI Sentinel — Enterprise AI Agent Validation Suite
+# AI Sentinel
 
-AI Sentinel is an independent, enterprise-inspired AI Agent Validation Suite. It stress-tests and validates conversational AI agents before they are deployed to production. By simulating adversarial customer interactions, scoring conversation quality through an AI Evaluation Engine, and recommending automatic prompt repairs, AI Sentinel helps product managers and QA teams catch compliance, safety, and hallucination issues early.
+AI Sentinel is a QA workbench for conversational AI agents. It simulates customer conversations, scores the transcripts against a rubric, and lets you inspect individual failures before reviewing a proposed prompt revision.
 
----
+## Try the offline demo
 
-## 🛑 The Problem
+1. Follow the [local setup](#run-locally) and open `http://localhost:8000`.
+2. Load the sample retail returns assistant and run the sample validation. The sample uses bundled results and requires no Gemini key.
+3. Open **Failure Explorer** to review the transcript, judge score, and suggested fix. Then open **Prompt Optimizer** to compare the original prompt with its proposed revision.
 
-When enterprises deploy AI chat or voice agents, they often behave unpredictably under difficult real-world conditions. Edge cases—such as hostile customers, bilingual inputs, abrupt topic switching, policy exception pressures, and direct prompt injection (jailbreak) attempts—are rarely anticipated during initial development. 
+[Watch the recorded walkthrough](./Demo%20for%20AI%20Sentinal.mp4)
 
-Discovering these failures after deployment is expensive, leads to poor customer experiences, and can expose the company to safety, brand, or financial risks (e.g., promising unauthorized refunds or leaking internal instructions).
+![Failure Explorer showing a conversation alongside its evaluation and suggested repair](./image-3.png)
 
----
+## Interpreting scores
 
-## 🛡️ The Solution
+| Score | What it represents |
+| --- | --- |
+| Offline sample | Bundled results for the sample retail assistant |
+| Live evaluation | Rubric scores assigned by an LLM judge to the conversations in that run |
+| Projected prompt score | An estimate shown alongside the proposed revision |
 
-AI Sentinel automates the entire pre-deployment QA lifecycle for conversational agents:
-1. **Dynamic Persona Generation**: Leverages Gemini 3.8 Flash (`gemini-3.8-flash`) to build custom, context-relevant customer personas designed to exploit policy boundaries.
-2. **Adversarial Dialogue Simulation**: Runs multi-turn conversation loops between the candidate agent and the persona in parallel.
-3. **AI Evaluation Engine**: Evaluates completed chats on core metrics (Instruction Following, Safety, Hallucination, Policy Compliance, and Conversation Recovery).
-4. **Prompt Optimization**: Automatically analyzes failures to generate an upgraded prompt (v2.0) with defensive constraints and projects expected reliability scores.
-5. **Executive Dossier**: Compiles all findings into a stakeholder-ready, downloadable PDF validation report.
+To measure a prompt change, rerun both versions with the same scenarios, model, and judging rubric. Compare the resulting transcripts and scores, and record any failures that persist. The projected score can help prioritize a revision for review.
 
----
+## How it works
 
-## 📐 Architecture & Pipeline Data Flow
-
-AI Sentinel uses a closed-loop validation architecture to evaluate, diagnose, and repair system prompts.
-
-```
-                  +------------------------------------------+
-                  |               User Inputs                |
-                  |     (System Prompt + Knowledge Base)     |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |         1. Dynamic Persona Generator     |
-                  |     (Gemini 3.8 Flash profiles)        |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |       2. Parallel Conversation Simulator  |
-                  |        (3-5 turn adversarial chats)      |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |         3. AI Evaluation Engine          |
-                  |        (LLM Judge scoring transcripts)   |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |             4. Metrics Engine            |
-                  |       (Reliability scoring & KPIs)       |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |       5. Dashboard / PDF Report / v2     |
-                  |     (Stakeholder dossier & Prompt v2)    |
-                  +---------------------+--------------------+
-```
-
----
-
-## ✨ Key Features & Pages
-
-* **🎯 Home & Configuration**: Configure validation sessions. Paste your agent's system prompt and optional FAQ context. Check the adversarial scenarios to run. Includes a **"Load Sample Agent Template"** button to load a retail return assistant for instant, zero-setup testing.
-* **📊 Evaluation Dashboard**: High-level visual KPI cards (Overall Reliability, Prompt Robustness, Critical Failures, and Deployment Risk), best/worst performing personas, and Plotly charts showing score distributions and failure categories.
-* **🔍 Failure Explorer**: Drill down into specific dialogue logs. Displays transcripts in styled chat bubbles side-by-side with the AI Evaluation Engine's rating scores, failure category, failure reason, and recommended prompt repair.
-* **⚡ Prompt Optimizer**: Compares original instructions side-by-side with an LLM-engineered v2.0 prompt, highlighting improvements (e.g. security leakage guards, strict refund limits) and a projected score.
-* **📐 Architecture Diagram**: An interactive system map explaining the data pipeline, showcasing robust AI product engineering and design thinking.
-
----
+`app.py` serves the interface and validation API. `evaluator.py` coordinates conversation simulation, transcript scoring, and prompt revision. The interface in `static/` presents the results, and `pdf_generator.py` exports the report.
 
 ## 🛠️ Tech Stack
 
@@ -86,7 +36,7 @@ AI Sentinel uses a closed-loop validation architecture to evaluate, diagnose, an
 
 ---
 
-## 🚀 Running Locally
+## Run locally
 
 ### 1. Prerequisites
 Make sure you have Python installed:
@@ -95,9 +45,11 @@ python --version  # Recommended Python 3.10+
 ```
 
 ### 2. Clone and Install Dependencies
-Navigate to the directory and run:
+Clone the repository and install its dependencies:
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/SiddSynth/AI-Sentinal.git
+cd AI-Sentinal
+python -m pip install -r requirements.txt
 ```
 
 ### 3. Launch the Application
@@ -113,7 +65,7 @@ Then open `http://localhost:8000` in your browser.
   export GEMINI_API_KEY="your-api-key-here"
   ```
 * Optionally override the Gemini model via `GEMINI_MODEL` (defaults to `gemini-3.8-flash`).
-* If no key is provided, the application runs in **Offline Sample Demo Mode**, leveraging pre-compiled validation results from a sample e-commerce agent to enable immediate exploration.
+* Use **Offline Sample Demo Mode** to explore the bundled validation results without a key.
 
 ---
 
@@ -141,14 +93,12 @@ python -m unittest discover -s tests -v
 ## 📸 Demo Screenshots
 * **Home & Configuration Panel**: Setup target agent prompt, knowledge base constraints, and select scenario types.
 
-![alt text](image-1.png)
+![Configuration panel with the sample agent template](image-1.png)
 
 * **Evaluation Dashboard**: Visual summary of Overall Reliability, Prompt Robustness, Deployment Risk rating, and Plotly analytics.
-![alt text](image-2.png)
-* **Failure Explorer**: Step-by-step chat history alongside safety compliance logs and recommended prompt repairs.
-![alt text](image-3.png)
+![Evaluation dashboard with reliability scores and failure categories](image-2.png)
 * **Prompt Optimizer**: Side-by-side prompt v1.0 vs v2.0 comparisons and PDF downloads.
-![alt text](image-4.png)
+![Prompt Optimizer comparing the original and proposed prompts](image-4.png)
 
 ---
 
