@@ -21,9 +21,9 @@ BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 
 app = FastAPI(
-    title="AI Sentinel — Enterprise AI Agent Validation Suite",
+    title="AI Sentinel — The Stress Lab",
     version="1.2.0",
-    description="Pre-deployment adversarial stress-testing, evaluation, and prompt optimization suite for AI agents.",
+    description="Experimental adversarial stress-testing laboratory, evaluation workbench, and prompt repair bench for AI agents.",
 )
 
 if STATIC_DIR.exists():

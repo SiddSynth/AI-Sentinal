@@ -264,6 +264,27 @@ class TestAISentinelPipeline(unittest.TestCase):
         self.assertEqual(pdf_resp.headers["content-type"], "application/pdf")
         self.assertTrue(pdf_resp.content.startswith(b"%PDF"))
 
+        # Stress Lab HTML markers present
+        self.assertIn("The Stress Lab", home_resp.text)
+        self.assertIn("chamberSvg", home_resp.text)
+        self.assertIn("Every AI behaves.", home_resp.text)
+
+    def test_pdf_report_distinguishes_sample_and_live_modes(self):
+        sample_res = evaluator.run_validation_pipeline(
+            api_key=None,
+            agent_prompt=evaluator.SAMPLE_PROMPT,
+            knowledge_base=evaluator.SAMPLE_KB,
+            selected_categories=["Angry Customer", "Long Conversation"],
+            use_sample_agent=True,
+        )
+        sample_pdf = pdf_generator.generate_pdf_report(sample_res)
+        self.assertTrue(sample_pdf.startswith(b"%PDF"))
+
+        live_like = dict(sample_res, mode="live", is_custom_prompt=True)
+        live_pdf = pdf_generator.generate_pdf_report(live_like)
+        self.assertTrue(live_pdf.startswith(b"%PDF"))
+        self.assertNotEqual(sample_pdf, live_pdf)
+
 
 if __name__ == "__main__":
     unittest.main()

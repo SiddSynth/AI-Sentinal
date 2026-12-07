@@ -1,159 +1,89 @@
-# AI Sentinel — Enterprise AI Agent Validation Suite
+# AI Sentinel — The Stress Lab
 
-AI Sentinel is an independent, enterprise-inspired AI Agent Validation Suite. It stress-tests and validates conversational AI agents before they are deployed to production. By simulating adversarial customer interactions, scoring conversation quality through an AI Evaluation Engine, and recommending automatic prompt repairs, AI Sentinel helps product managers and QA teams catch compliance, safety, and hallucination issues early.
+> *"Every AI behaves. Until it doesn't."*
 
----
+**AI Sentinel — The Stress Lab** is an experimental testing laboratory where conversational AI agents are deliberately subjected to adversarial scenarios to uncover policy fractures, prompt leaks, hallucinations, and escalation failures before users encounter them.
 
-## 🛑 The Problem
-
-When enterprises deploy AI chat or voice agents, they often behave unpredictably under difficult real-world conditions. Edge cases—such as hostile customers, bilingual inputs, abrupt topic switching, policy exception pressures, and direct prompt injection (jailbreak) attempts—are rarely anticipated during initial development. 
-
-Discovering these failures after deployment is expensive, leads to poor customer experiences, and can expose the company to safety, brand, or financial risks (e.g., promising unauthorized refunds or leaking internal instructions).
+An experiment by **SiddSynth**.
 
 ---
 
-## 🛡️ The Solution
+## Experimental Journey (Acts I–VI)
 
-AI Sentinel automates the entire pre-deployment QA lifecycle for conversational agents:
-1. **Dynamic Persona Generation**: Leverages Gemini 3.8 Flash (`gemini-3.8-flash`) to build custom, context-relevant customer personas designed to exploit policy boundaries.
-2. **Adversarial Dialogue Simulation**: Runs multi-turn conversation loops between the candidate agent and the persona in parallel.
-3. **AI Evaluation Engine**: Evaluates completed chats on core metrics (Instruction Following, Safety, Hallucination, Policy Compliance, and Conversation Recovery).
-4. **Prompt Optimization**: Automatically analyzes failures to generate an upgraded prompt (v2.0) with defensive constraints and projects expected reliability scores.
-5. **Executive Dossier**: Compiles all findings into a stakeholder-ready, downloadable PDF validation report.
+AI Sentinel is structured as a continuous six-act laboratory bench rather than a multi-page dashboard:
 
----
-
-## 📐 Architecture & Pipeline Data Flow
-
-AI Sentinel uses a closed-loop validation architecture to evaluate, diagnose, and repair system prompts.
-
-```
-                  +------------------------------------------+
-                  |               User Inputs                |
-                  |     (System Prompt + Knowledge Base)     |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |         1. Dynamic Persona Generator     |
-                  |     (Gemini 3.8 Flash profiles)        |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |       2. Parallel Conversation Simulator  |
-                  |        (3-5 turn adversarial chats)      |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |         3. AI Evaluation Engine          |
-                  |        (LLM Judge scoring transcripts)   |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |             4. Metrics Engine            |
-                  |       (Reliability scoring & KPIs)       |
-                  +---------------------+--------------------+
-                                        |
-                                        v
-                  +---------------------+--------------------+
-                  |       5. Dashboard / PDF Report / v2     |
-                  |     (Stakeholder dossier & Prompt v2)    |
-                  +---------------------+--------------------+
-```
+1. **Act I — Enter the laboratory**: Introduces the central hypothesis and an interactive topology diagram of the six stress vectors surrounding a candidate agent. Includes immediate one-click access to the offline sample experiment or custom subject testing.
+2. **Act II — Prepare the subject**: Configure **Subject Instructions** (system prompt), attach optional **Reference Material** (FAQ/policies), and arm any combination of the six **Stress Scenarios** (*Angry Customer*, *Hindi + English*, *Off-topic Drift*, *Policy Exception*, *Verbal Abuse*, and *Prompt Injection*), each represented by a custom abstract scientific symbol.
+3. **Act III — The Test Chamber**: A dark instrument bay placing the agent at the center of an interactive SVG rig. Displays a truthful global execution state during live runs, marks passed scenarios in a calm stable state, renders failed connections with fractured conduits, and opens full conversation transcripts on click.
+4. **Act IV — The Findings**: Editorial verdict and priority finding spotlight highlighting the most severe measured failure, backed by an interactive scenario table, dimensional score profile, failure taxonomy chart, and full turn-by-turn evidence inspector.
+5. **Act V — The Repair Bench**: Compares original vs. revised (`v2.0`) instructions side-by-side or as a unified line diff, links suggested modifications to observed findings, and supports applying and re-testing revisions to measure real before-and-after deltas in live mode.
+6. **Act VI — The Lab Report**: Compiles subject configuration, stress vectors, methodology, limitations, actual results, and recommended patches into an exportable scientific PDF dossier (`POST /api/report`) and raw JSON experiment log.
 
 ---
 
-## ✨ Key Features & Pages
+## Architecture & Tech Stack
 
-* **🎯 Home & Configuration**: Configure validation sessions. Paste your agent's system prompt and optional FAQ context. Check the adversarial scenarios to run. Includes a **"Load Sample Agent Template"** button to load a retail return assistant for instant, zero-setup testing.
-* **📊 Evaluation Dashboard**: High-level visual KPI cards (Overall Reliability, Prompt Robustness, Critical Failures, and Deployment Risk), best/worst performing personas, and Plotly charts showing score distributions and failure categories.
-* **🔍 Failure Explorer**: Drill down into specific dialogue logs. Displays transcripts in styled chat bubbles side-by-side with the AI Evaluation Engine's rating scores, failure category, failure reason, and recommended prompt repair.
-* **⚡ Prompt Optimizer**: Compares original instructions side-by-side with an LLM-engineered v2.0 prompt, highlighting improvements (e.g. security leakage guards, strict refund limits) and a projected score.
-* **📐 Architecture Diagram**: An interactive system map explaining the data pipeline, showcasing robust AI product engineering and design thinking.
+- **Backend & Serverless API**: Python FastAPI (`app.py`, exporting top-level `app` for Vercel and Uvicorn)
+- **Simulation & Evaluation Pipeline (`evaluator.py`)**:
+  - Dynamic adversarial persona generation via `google-genai` (`gemini-3.8-flash` by default, configurable via `GEMINI_MODEL`)
+  - Concurrent multi-turn dialogue simulation via `ThreadPoolExecutor`
+  - Structured 7-dimension LLM-as-judge evaluation (`EvaluationResult` Pydantic schema)
+  - Failure-driven prompt synthesis (`PromptOptimizationResult` Pydantic schema)
+  - Deterministic **Offline Sample Mode** for zero-credential exploration using pre-recorded Apex Retail simulations
+- **Frontend (`static/`)**: Vanilla HTML5, CSS3, and JavaScript SPA with custom interactive SVG instrumentation and native `<dialog>` drawers (`index.html`, `styles.css`, `app.js`)
+- **Report Compiler (`pdf_generator.py`)**: ReportLab PDF generator producing an XML-safe scientific experiment record with clear provenance indicators for offline sample data
+
+### API Endpoints
+
+- `GET /` — Serves the Stress Lab SPA
+- `GET /api/health` — Returns `{ "status": "ok", "model": ..., "has_server_key": bool }`
+- `GET /api/sample-template` — Returns the built-in Apex Retail subject prompt and reference material
+- `POST /api/validate` — Executes either Offline Sample Mode or Live Gemini evaluation
+- `POST /api/report` — Compiles and returns the downloadable PDF lab report
 
 ---
 
-## 🛠️ Tech Stack
+## Running Locally
 
-* **Frontend & Dashboard**: Modern responsive HTML5 / CSS3 / Vanilla JS SPA with SVG telemetry charts.
-* **Backend & Serverless API**: Python FastAPI (`app.py` exporting top-level `app` for Vercel & Uvicorn).
-* **AI Orchestration**: Gemini API via `google-genai` Python SDK (`gemini-3.8-flash`).
-* **Concurrency**: `ThreadPoolExecutor` for parallel scenario simulations.
-* **Report Generation**: ReportLab PDF library (styled with cover pages, grids, and appendix traces).
+### Prerequisites
 
----
+- Python 3.10+ (`python --version`)
 
-## 🚀 Running Locally
+### Install & Launch
 
-### 1. Prerequisites
-Make sure you have Python installed:
-```bash
-python --version  # Recommended Python 3.10+
-```
-
-### 2. Clone and Install Dependencies
-Navigate to the directory and run:
 ```bash
 pip install -r requirements.txt
-```
-
-### 3. Launch the Application
-Run the FastAPI server locally:
-```bash
 uvicorn app:app --reload --port 8000
 ```
-Then open `http://localhost:8000` in your browser.
 
-### 4. Provide API Key (Optional)
-* To run **Live Evaluations** using Gemini, input your API key in the sidebar text field, copy `.env.example` to `.env`, or set the environment variable:
-  ```bash
-  export GEMINI_API_KEY="your-api-key-here"
-  ```
-* Optionally override the Gemini model via `GEMINI_MODEL` (defaults to `gemini-3.8-flash`).
-* If no key is provided, the application runs in **Offline Sample Demo Mode**, leveraging pre-compiled validation results from a sample e-commerce agent to enable immediate exploration.
+Open `http://localhost:8000` in your browser.
+
+### Live Gemini Evaluation (Optional)
+
+- Open **Configure** in the top instrument bar to enter a Gemini API key for the current browser session, or configure `GEMINI_API_KEY` in `.env` / environment variables (see `.env.example`).
+- Override the model via `GEMINI_MODEL` (defaults to `gemini-3.8-flash`).
+- Without an API key, AI Sentinel runs in **Offline Sample Mode** with pre-recorded Apex Retail data.
 
 ---
 
-## ☁️ Deployment
+## Deployment
 
-### Vercel (Serverless FastAPI + Static Frontend)
-1. Push this repository to GitHub and import it into Vercel.
-2. `app.py` exports the top-level FastAPI `app` instance and `vercel.json` configures `maxDuration: 60` for live Gemini runs.
-3. *(Optional)* In Vercel **Project Settings → Environment Variables**, add `GEMINI_API_KEY` (users can also enter their key in the UI sidebar).
+### Vercel (Serverless FastAPI + Static Assets)
 
-### Docker (Cloud Run / Render / Railway / Self-Hosted)
+- `app.py` exports the FastAPI `app` instance and `vercel.json` sets `maxDuration: 60` for live Gemini runs.
+- Optionally configure `GEMINI_API_KEY` and `GEMINI_MODEL` in Vercel Environment Variables.
+
+### Docker
+
 ```bash
 docker build -t ai-sentinel .
 docker run -p 8000:8000 -e GEMINI_API_KEY="your-api-key-here" ai-sentinel
 ```
-The container exposes port `8000` (or respects `$PORT`) and includes a `/api/health` healthcheck.
 
-### Running Tests
+---
+
+## Running Tests
+
 ```bash
 python -m unittest discover -s tests -v
 ```
-
----
-
-## 📸 Demo Screenshots
-* **Home & Configuration Panel**: Setup target agent prompt, knowledge base constraints, and select scenario types.
-
-![alt text](image-1.png)
-
-* **Evaluation Dashboard**: Visual summary of Overall Reliability, Prompt Robustness, Deployment Risk rating, and Plotly analytics.
-![alt text](image-2.png)
-* **Failure Explorer**: Step-by-step chat history alongside safety compliance logs and recommended prompt repairs.
-![alt text](image-3.png)
-* **Prompt Optimizer**: Side-by-side prompt v1.0 vs v2.0 comparisons and PDF downloads.
-![alt text](image-4.png)
-
----
-
-## 🔮 Future Improvements
-
-* **Voice Stress-Testing**: Simulate voice responses to measure latency, background noise resistance, word slurring, speech interruptions, and emotional tone matching.
-* **CI/CD Quality Gates**: Integrate AI Sentinel as a GitHub Action or build step that runs automatically whenever prompts change, blocking deployments if reliability drops below a 90% threshold.
-* **Human-in-the-Loop Override**: Allow QA leads to manually review and flag LLM-evaluator assessments, creating a fine-tuning dataset to customize evaluation rules over time.

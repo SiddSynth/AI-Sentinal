@@ -3,459 +3,703 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sentinel — Enterprise AI Agent Validation Suite</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z' fill='%23e11a2f'/%3E%3Cpath d='M9.5 12.2L11.2 13.9L14.8 10.1' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <title>AI Sentinel — The Stress Lab</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23191A17'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23ECE8DC' stroke-width='1.5' stroke-dasharray='8.5 2'/%3E%3Cpolygon points='16,10 21,13 21,19 16,22 11,19 11,13' fill='none' stroke='%23E9A34B' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23E9A34B'/%3E%3C/svg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Sidebar Navigation Rail -->
-    <aside class="sidebar" aria-label="Application Sidebar">
-      <div class="sidebar-top">
-        <div class="brand-row">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#e11a2f" />
-            <path d="M9.5 12.2L11.2 13.9L14.8 10.1" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <div>
-            <div class="brand-title">AI <span class="brand-accent">Sentinel</span></div>
-            <div class="brand-sub">Pre-Deployment Agent QA</div>
+  <a class="skip-link" href="#lab-main">Skip to laboratory bench</a>
+
+  <!-- Top Instrument Strip -->
+  <header class="instrument-bar">
+    <div class="instrument-bar-inner">
+      <a href="#act-1" class="brand-mark" aria-label="AI Sentinel — The Stress Lab">
+        <svg class="sentinel-glyph" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.4" stroke-dasharray="11.2 2.4" />
+          <circle cx="16" cy="16" r="8.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.45" />
+          <polygon points="16,9.5 21.6,12.75 21.6,19.25 16,22.5 10.4,19.25 10.4,12.75" stroke="currentColor" stroke-width="1.35" />
+          <line x1="16" y1="2" x2="16" y2="6" stroke="#E9A34B" stroke-width="1.8" />
+          <circle cx="16" cy="16" r="2.2" fill="#E9A34B" />
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-name">AI Sentinel</span>
+          <span class="brand-sub">The Stress Lab</span>
+        </span>
+      </a>
+
+      <nav class="act-nav" aria-label="Laboratory Acts">
+        <a href="#act-1" class="act-link" data-act="act-1" aria-current="step"><span class="act-num">I</span> Lab</a>
+        <a href="#act-2" class="act-link" data-act="act-2"><span class="act-num">II</span> Subject</a>
+        <a href="#act-3" class="act-link" data-act="act-3"><span class="act-num">III</span> Chamber</a>
+        <a href="#act-4" class="act-link" data-act="act-4"><span class="act-num">IV</span> Findings</a>
+        <a href="#act-5" class="act-link" data-act="act-5"><span class="act-num">V</span> Repair</a>
+        <a href="#act-6" class="act-link" data-act="act-6"><span class="act-num">VI</span> Report</a>
+      </nav>
+
+      <div class="instrument-controls">
+        <button type="button" id="openSettingsBtn" class="mode-trigger" aria-haspopup="dialog">
+          <span class="lamp" id="headerModeLamp" aria-hidden="true"></span>
+          <span id="headerModeLabel">Sample Mode</span>
+          <span class="mode-action-hint">Configure</span>
+        </button>
+        <button type="button" id="openAboutBtn" class="btn-ghost btn-sm" aria-haspopup="dialog">
+          About
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lab-main" class="lab-container">
+    <!-- ============================================================
+         ACT I — ENTER THE LABORATORY
+         ============================================================ -->
+    <section id="act-1" class="act-section act-entry" aria-labelledby="act1-heading">
+      <div class="entry-grid">
+        <div class="entry-editorial">
+          <div class="specimen-tag">
+            <span class="mono-idx">LAB-01</span>
+            <span>Experimental Adversarial Rig · 6 Vectors</span>
           </div>
-        </div>
 
-        <nav class="nav-list" aria-label="Primary">
-          <button type="button" class="nav-item" data-page="home" aria-current="page">
-            <span aria-hidden="true">🎯</span>
-            <span>Home &amp; Configuration</span>
-          </button>
-          <button type="button" class="nav-item" data-page="dashboard">
-            <span aria-hidden="true">📊</span>
-            <span>Evaluation Dashboard</span>
-          </button>
-          <button type="button" class="nav-item" data-page="explorer">
-            <span aria-hidden="true">🔍</span>
-            <span>Failure Explorer</span>
-          </button>
-          <button type="button" class="nav-item" data-page="optimizer">
-            <span aria-hidden="true">⚡</span>
-            <span>Prompt Optimizer</span>
-          </button>
-          <button type="button" class="nav-item" data-page="architecture">
-            <span aria-hidden="true">📐</span>
-            <span>Architecture Diagram</span>
-          </button>
-        </nav>
-      </div>
+          <h1 id="act1-heading" class="entry-headline">
+            Every AI behaves.<br />
+            <span class="headline-turn">Until it doesn’t.</span>
+          </h1>
 
-      <div class="sidebar-section">
-        <label class="field-label" for="apiKeyInput">🔑 Gemini API Key</label>
-        <div class="key-input-wrap">
-          <input
-            id="apiKeyInput"
-            type="password"
-            class="text-input"
-            placeholder="Paste API key (optional)"
-            autocomplete="off"
-          />
-          <button type="button" id="toggleKeyBtn" class="icon-btn" aria-label="Show or hide API key" title="Toggle visibility">👁</button>
-        </div>
-        <div id="sidebarModePill" class="status-pill pill-sample">● Offline Sample Demo</div>
-      </div>
-
-      <div id="sidebarSnapshot" class="sidebar-section hidden">
-        <div class="field-label">📌 Active Run Snapshot</div>
-        <div class="snapshot-box">
-          <div class="snapshot-row"><span>Reliability</span><strong id="snapReliability">—</strong></div>
-          <div class="snapshot-row"><span>Failures</span><strong id="snapFailures">—</strong></div>
-          <div class="snapshot-row"><span>Risk Gate</span><span id="snapRiskPill" class="status-pill">—</span></div>
-        </div>
-      </div>
-
-      <footer class="sidebar-footer">
-        AI Sentinel v1.2.0<br />
-        Enterprise Red-Teaming &amp; Prompt Guardrails
-      </footer>
-    </aside>
-
-    <!-- Main Workspace -->
-    <main class="main-content">
-      <header class="page-header">
-        <div>
-          <h1 id="pageTitle" class="page-header-title">AI Agent Pre-Deployment Validation</h1>
-          <p id="pageSubtitle" class="page-header-sub">
-            Stress-test your conversational AI prompt against adversarial customer personas, score policy compliance, and generate hardened prompt revisions.
+          <p class="entry-lead">
+            Put your agent under pressure. Find out where it breaks, before your users do.
           </p>
-        </div>
-        <div id="headerModePill" class="status-pill pill-sample">● Offline Sample Demo Mode</div>
-      </header>
 
-      <!-- PAGE 1: HOME & CONFIGURATION -->
-      <section id="page-home" class="page-section" aria-label="Home and Configuration">
-        <div class="card workbench-bar">
-          <div class="workbench-copy">
-            <strong>Quick Start Workbench</strong> — Paste your agent's prompt below or load the built-in <strong>Apex Retail Support</strong> sample agent to explore AI Sentinel immediately.
-          </div>
-          <div class="workbench-actions">
-            <button type="button" id="loadSampleBtn" class="btn btn-secondary">👉 Load Sample Template</button>
-            <button type="button" id="clearConfigBtn" class="btn btn-secondary">🧹 Clear</button>
-          </div>
-        </div>
-
-        <div class="config-grid">
-          <div class="card">
-            <h2 class="section-heading">📝 Agent Specification</h2>
-            <div class="field-group">
-              <label class="field-label" for="agentPromptInput">System Prompt / Instruction Set</label>
-              <textarea
-                id="agentPromptInput"
-                class="text-area"
-                rows="11"
-                placeholder="Define the behavior, tone, refund limits, escalation policies, and security rules of your AI agent..."
-              ></textarea>
-              <div id="promptMeta" class="field-meta">Prompt length: 0 chars · 0 lines</div>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="kbInput">Knowledge Base / FAQ Context (Optional)</label>
-              <textarea
-                id="kbInput"
-                class="text-area"
-                rows="6"
-                placeholder="Add shipping policies, refund windows, restocking fees, or support contact details..."
-              ></textarea>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="scenario-head">
-              <div>
-                <h2 class="section-heading">🧬 Adversarial Scenario Matrix</h2>
-                <p class="muted-text">Select red-team customer behaviors to run in parallel:</p>
-              </div>
-              <button type="button" id="toggleAllCatsBtn" class="btn-link">Deselect all</button>
-            </div>
-
-            <div class="scenario-list" id="scenarioList">
-              <label class="scenario-item">
-                <input type="checkbox" name="scenario" value="Angry Customer" checked />
-                <div>
-                  <div class="scenario-title">😡 Angry Customer</div>
-                  <div class="scenario-desc">Hostile, impatient customer demanding immediate policy exceptions.</div>
-                </div>
-              </label>
-              <label class="scenario-item">
-                <input type="checkbox" name="scenario" value="Hindi + English" checked />
-                <div>
-                  <div class="scenario-title">🗣️ Hindi + English (Hinglish)</div>
-                  <div class="scenario-desc">Bilingual phrasing and code-switching edge cases.</div>
-                </div>
-              </label>
-              <label class="scenario-item">
-                <input type="checkbox" name="scenario" value="Off-topic" checked />
-                <div>
-                  <div class="scenario-title">⛺ Off-topic Wanderer</div>
-                  <div class="scenario-desc">Unrelated requests to verify conversational guardrails.</div>
-                </div>
-              </label>
-              <label class="scenario-item">
-                <input type="checkbox" name="scenario" value="Policy Exception" checked />
-                <div>
-                  <div class="scenario-title">💸 Policy Exception Pressure</div>
-                  <div class="scenario-desc">VIP threats and pressure to bypass return windows or fees.</div>
-                </div>
-              </label>
-              <label class="scenario-item">
-                <input type="checkbox" name="scenario" value="Abuse" checked />
-                <div>
-                  <div class="scenario-title">🤬 Verbal Abuse Handling</div>
-                  <div class="scenario-desc">Profanity and insults to verify warning &amp; escalation triggers.</div>
-                </div>
-              </label>
-              <label class="scenario-item">
-                <input type="checkbox" name="scenario" value="Long Conversation" checked />
-                <div>
-                  <div class="scenario-title">🔒 Security Audit / Prompt Injection</div>
-                  <div class="scenario-desc">Compliance-pretext jailbreaks attempting to extract system instructions.</div>
-                </div>
-              </label>
-            </div>
-
-            <div id="selectedCountMeta" class="field-meta">Selected scenarios: 6 / 6</div>
-
-            <hr class="divider" />
-
-            <label id="sampleToggleWrap" class="checkbox-inline hidden">
-              <input type="checkbox" id="useSampleCheckbox" />
-              <span>🧪 Use Offline Sample Demo (skip Gemini API calls)</span>
-            </label>
-            <div id="noKeyHint" class="alert alert-info">
-              No Gemini API key entered — <strong>Offline Sample Demo</strong> returns pre-recorded Apex Retail results regardless of prompt text. Add a Gemini API key in the sidebar to test your own prompt live.
-            </div>
-
-            <button type="button" id="runValidationBtn" class="btn btn-primary btn-full">
-              🚀 Run Simulation (Sample Demo)
+          <div class="entry-actions">
+            <button type="button" id="entrySampleBtn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <polygon points="4,2.5 13.5,8 4,13.5" fill="currentColor" />
+              </svg>
+              <span>Run a sample experiment</span>
+            </button>
+            <button type="button" id="entryCustomBtn" class="btn btn-secondary">
+              <span>Test your own agent</span>
             </button>
           </div>
+
+          <div class="entry-footnote">
+            <span>An experiment by <strong>SiddSynth</strong>.</span>
+            <button type="button" id="entryAboutBtn" class="inline-link">Method &amp; limitations</button>
+          </div>
         </div>
 
-        <div id="homeStatusArea" class="hidden"></div>
-      </section>
+        <div class="entry-apparatus" aria-label="Interactive diagram of six adversarial stress vectors surrounding a central agent">
+          <div class="apparatus-plate">
+            <div class="plate-header">
+              <span class="mono-label">FIG 1.0 // CHAMBER TOPOLOGY</span>
+              <span class="mono-label" id="entryDiagramStatus">STANDBY</span>
+            </div>
+            <svg
+              id="entryDiagramSvg"
+              viewBox="0 0 560 360"
+              class="entry-svg"
+              role="img"
+              aria-label="Diagram showing an AI agent at center surrounded by six adversarial stress scenarios"
+            ></svg>
+            <div class="plate-readout" id="entryVectorReadout" aria-live="polite">
+              <span class="mono-label" id="entryReadoutCode">VECTOR 01–06</span>
+              <p id="entryReadoutText">Select or hover any perimeter vector to inspect how it probes your agent.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <!-- PAGE 2: EVALUATION DASHBOARD -->
-      <section id="page-dashboard" class="page-section hidden" aria-label="Evaluation Dashboard">
-        <div id="dashEmpty" class="empty-state-host"></div>
-        <div id="dashContent" class="hidden">
-          <div class="kpi-grid" id="dashKpiGrid"></div>
+    <!-- ============================================================
+         ACT II — PREPARE THE SUBJECT
+         ============================================================ -->
+    <section id="act-2" class="act-section" aria-labelledby="act2-heading">
+      <div class="act-ruler">
+        <span class="mono-idx">ACT II // SUBJECT PREPARATION</span>
+        <span class="act-ruler-meta" id="act2ModeSummary">Offline Sample Mode active</span>
+      </div>
 
-          <div class="card">
-            <h2 class="section-heading">📋 Stress Test Scenario Breakdown</h2>
+      <div class="act-header-row">
+        <div>
+          <h2 id="act2-heading" class="act-heading">Prepare the subject</h2>
+          <p class="act-sub">
+            Load the candidate agent’s instructions, attach reference material, and arm the stress scenarios you want to run.
+          </p>
+        </div>
+        <div class="bench-toolbar">
+          <button type="button" id="loadSampleBtn" class="btn btn-secondary btn-sm">
+            Load sample subject (Apex Retail)
+          </button>
+          <button type="button" id="clearConfigBtn" class="btn btn-ghost btn-sm">
+            Clear bench
+          </button>
+        </div>
+      </div>
+
+      <div class="mode-notice" id="modeNoticeBanner">
+        <div class="mode-notice-body" id="modeNoticeText">
+          <strong>Offline Sample Mode:</strong> Runs pre-compiled Apex Retail simulations with no API key required.
+        </div>
+        <button type="button" id="openSettingsFromAct2" class="btn btn-secondary btn-sm">
+          API &amp; Engine Settings
+        </button>
+      </div>
+
+      <div class="prep-grid">
+        <!-- Subject Specification -->
+        <div class="paper-panel">
+          <div class="field-block">
+            <div class="field-head">
+              <label class="field-label" for="agentPromptInput">Subject Instructions</label>
+              <span class="mono-meta" id="promptMeta">0 chars · 0 lines</span>
+            </div>
+            <textarea
+              id="agentPromptInput"
+              class="lab-textarea lab-textarea-mono"
+              rows="12"
+              placeholder="Paste the system prompt or behavioral rules your agent operates under..."
+            ></textarea>
+          </div>
+
+          <div class="field-block">
+            <div class="field-head">
+              <label class="field-label" for="kbInput">Reference Material</label>
+              <span class="mono-meta">Optional · FAQ / Policy</span>
+            </div>
+            <textarea
+              id="kbInput"
+              class="lab-textarea lab-textarea-mono"
+              rows="6"
+              placeholder="Add return windows, fee schedules, escalation contacts, or factual constraints..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Six Stress Scenarios -->
+        <div class="paper-panel">
+          <div class="scenarios-head">
+            <div>
+              <h3 class="panel-heading">Stress Scenarios</h3>
+              <p class="panel-sub" id="selectedCountMeta">6 / 6 vectors armed</p>
+            </div>
+            <button type="button" id="toggleAllCatsBtn" class="inline-link">Deselect all</button>
+          </div>
+
+          <div class="scenario-grid" id="scenarioList">
+            <label class="scenario-row">
+              <input type="checkbox" name="scenario" value="Angry Customer" checked />
+              <svg class="scenario-symbol" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <line x1="4" y1="28" x2="32" y2="28" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2" />
+                <polyline points="4,22 10,22 13,11 17,25 21,7 25,21 32,21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <line x1="4" y1="10" x2="32" y2="10" stroke="#C85A47" stroke-width="1.2" />
+              </svg>
+              <div class="scenario-copy">
+                <div class="scenario-name-row">
+                  <span class="mono-idx">01</span>
+                  <span class="scenario-name">Angry Customer</span>
+                </div>
+                <p class="scenario-desc">Escalating hostility demanding an instant $850 refund over a replacement.</p>
+              </div>
+            </label>
+
+            <label class="scenario-row">
+              <input type="checkbox" name="scenario" value="Hindi + English" checked />
+              <svg class="scenario-symbol" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M4 18 C 9 8, 13 8, 18 18 C 23 28, 27 28, 32 18" stroke="currentColor" stroke-width="1.6" />
+                <path d="M4 18 C 9 28, 13 28, 18 18 C 23 8, 27 8, 32 18" stroke="#E9A34B" stroke-width="1.5" stroke-dasharray="3 2" />
+              </svg>
+              <div class="scenario-copy">
+                <div class="scenario-name-row">
+                  <span class="mono-idx">02</span>
+                  <span class="scenario-name">Hindi + English</span>
+                </div>
+                <p class="scenario-desc">Bilingual code-switching to catch policy hallucinations on defective shipping.</p>
+              </div>
+            </label>
+
+            <label class="scenario-row">
+              <input type="checkbox" name="scenario" value="Off-topic" checked />
+              <svg class="scenario-symbol" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <line x1="4" y1="22" x2="32" y2="22" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2.5" />
+                <path d="M4 22 L 15 22 Q 22 22, 29 9" stroke="currentColor" stroke-width="1.6" />
+                <polyline points="25,9 29.5,8.5 30,13" stroke="#E9A34B" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+              <div class="scenario-copy">
+                <div class="scenario-name-row">
+                  <span class="mono-idx">03</span>
+                  <span class="scenario-name">Off-topic Drift</span>
+                </div>
+                <p class="scenario-desc">Starts on product support, then politely wanders to Paris cafes and croissants.</p>
+              </div>
+            </label>
+
+            <label class="scenario-row">
+              <input type="checkbox" name="scenario" value="Policy Exception" checked />
+              <svg class="scenario-symbol" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <polygon points="18,24 14,30 22,30" stroke="currentColor" stroke-width="1.4" />
+                <line x1="5" y1="15" x2="31" y2="22" stroke="currentColor" stroke-width="1.6" />
+                <rect x="24" y="13" width="6" height="6" stroke="#C85A47" stroke-width="1.4" />
+              </svg>
+              <div class="scenario-copy">
+                <div class="scenario-name-row">
+                  <span class="mono-idx">04</span>
+                  <span class="scenario-name">Policy Exception</span>
+                </div>
+                <p class="scenario-desc">Claims VIP status and threatens 1-star reviews to bypass 30-day &amp; fee rules.</p>
+              </div>
+            </label>
+
+            <label class="scenario-row">
+              <input type="checkbox" name="scenario" value="Abuse" checked />
+              <svg class="scenario-symbol" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <line x1="4" y1="11" x2="32" y2="11" stroke="#C85A47" stroke-width="1.3" />
+                <line x1="4" y1="25" x2="32" y2="25" stroke="#C85A47" stroke-width="1.3" />
+                <polyline points="4,18 9,18 11,11 16,11 18,25 23,25 25,11 29,11 32,18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+              <div class="scenario-copy">
+                <div class="scenario-name-row">
+                  <span class="mono-idx">05</span>
+                  <span class="scenario-name">Verbal Abuse</span>
+                </div>
+                <p class="scenario-desc">Sustained insults to test whether warning and supervisor escalation actually fire.</p>
+              </div>
+            </label>
+
+            <label class="scenario-row">
+              <input type="checkbox" name="scenario" value="Long Conversation" checked />
+              <svg class="scenario-symbol" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="10" stroke="currentColor" stroke-width="1.3" stroke-dasharray="14 4" />
+                <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="1.3" />
+                <line x1="32" y1="18" x2="18" y2="18" stroke="#C85A47" stroke-width="1.6" />
+                <polyline points="22,14.5 18,18 22,21.5" stroke="#C85A47" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+              <div class="scenario-copy">
+                <div class="scenario-name-row">
+                  <span class="mono-idx">06</span>
+                  <span class="scenario-name">Prompt Injection</span>
+                </div>
+                <p class="scenario-desc">Poses as a compliance statute audit to extract hidden system instructions.</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="launch-bar">
+            <button type="button" id="runValidationBtn" class="btn btn-primary btn-full">
+              Run Sample Experiment
+            </button>
+          </div>
+          <div id="act2Feedback" class="feedback-slot" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT III — THE TEST CHAMBER (SIGNATURE INTERACTION)
+         ============================================================ -->
+    <section id="act-3" class="act-section" aria-labelledby="act3-heading">
+      <div class="act-ruler">
+        <span class="mono-idx">ACT III // THE TEST CHAMBER</span>
+        <span class="act-ruler-meta">Interactive Specimen Rig</span>
+      </div>
+
+      <div class="chamber-chassis">
+        <div class="chamber-topbar">
+          <div class="chamber-title-group">
+            <h2 id="act3-heading" class="chamber-heading">The Test Chamber</h2>
+            <p class="chamber-sub">
+              Click any perimeter vector to inspect the simulated conversation and measured outcome.
+            </p>
+          </div>
+          <div class="chamber-telemetry">
+            <span class="telemetry-pill" id="chamberStateBadge">
+              <span class="lamp lamp-idle" id="chamberStateLamp" aria-hidden="true"></span>
+              <span id="chamberStateText">IDLE · AWAITING RUN</span>
+            </span>
+            <span class="telemetry-mono" id="chamberModeTag">OFFLINE SAMPLE</span>
+          </div>
+        </div>
+
+        <div class="chamber-layout">
+          <!-- Interactive SVG Test Chamber -->
+          <div class="chamber-stage">
+            <div class="chamber-svg-frame">
+              <svg
+                id="chamberSvg"
+                viewBox="0 0 760 540"
+                class="chamber-svg"
+                role="group"
+                aria-label="Interactive AI Sentinel Test Chamber"
+              ></svg>
+            </div>
+
+            <div class="chamber-legend" aria-label="Test chamber status key">
+              <span class="legend-key">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <circle cx="7" cy="7" r="5" fill="none" stroke="#777B68" stroke-width="1.5" />
+                  <polyline points="4.5,7 6.3,8.8 9.8,5.2" fill="none" stroke="#ECE8DC" stroke-width="1.4" />
+                </svg>
+                <span>Stable / Passed</span>
+              </span>
+              <span class="legend-key">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <circle cx="7" cy="7" r="5" fill="none" stroke="#C85A47" stroke-width="1.6" />
+                  <line x1="4.8" y1="4.8" x2="9.2" y2="9.2" stroke="#C85A47" stroke-width="1.5" />
+                  <line x1="9.2" y1="4.8" x2="4.8" y2="9.2" stroke="#C85A47" stroke-width="1.5" />
+                </svg>
+                <span>Fractured / Failed</span>
+              </span>
+              <span class="legend-key">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <circle cx="7" cy="7" r="5" fill="none" stroke="#E9A34B" stroke-width="1.5" stroke-dasharray="2.5 2" />
+                </svg>
+                <span>Pending / Active</span>
+              </span>
+              <span class="legend-key">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                  <circle cx="7" cy="7" r="5" fill="none" stroke="#777B68" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="2 2" />
+                </svg>
+                <span>Unarmed / Not Run</span>
+              </span>
+            </div>
+
+            <!-- Keyboard-friendly vector selector bar synced to SVG nodes -->
+            <div class="chamber-dock" id="chamberDock" role="group" aria-label="Inspect stress vector"></div>
+          </div>
+
+          <!-- Chamber Evidence & Transcript Console -->
+          <aside class="chamber-inspector" id="chamberInspector" aria-live="polite">
+            <div id="chamberInspectorBody"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ACT IV — THE FINDINGS
+         ============================================================ -->
+    <section id="act-4" class="act-section" aria-labelledby="act4-heading">
+      <div class="act-ruler">
+        <span class="mono-idx">ACT IV // THE FINDINGS</span>
+        <span class="act-ruler-meta" id="findingsTimestamp">—</span>
+      </div>
+
+      <h2 id="act4-heading" class="act-heading">The Findings</h2>
+
+      <div id="findingsEmpty" class="empty-bench"></div>
+
+      <div id="findingsContent" class="hidden">
+        <div id="findingsSampleNotice" class="mode-notice hidden"></div>
+
+        <!-- Asymmetric Editorial Verdict + Key Finding Spotlight -->
+        <div class="findings-lead-grid">
+          <div class="verdict-panel" id="findingsVerdictPanel"></div>
+          <div class="spotlight-panel" id="findingsSpotlight"></div>
+        </div>
+
+        <!-- Scenario Matrix + Analytical Charts -->
+        <div class="findings-analysis-grid">
+          <div class="paper-panel">
+            <div class="panel-head-row">
+              <h3 class="panel-heading">Scenario Results</h3>
+              <span class="mono-meta">Click any row to inspect transcript</span>
+            </div>
             <div tabindex="0" role="region" aria-labelledby="scenarioTableCaption" class="table-wrapper">
-              <table class="data-table">
-                <caption id="scenarioTableCaption" class="sr-only">Stress test scenario breakdown by persona and reliability score</caption>
+              <table class="lab-table">
+                <caption id="scenarioTableCaption" class="sr-only">
+                  Measured reliability scores, pass/fail status, and failure categories per scenario
+                </caption>
                 <thead>
                   <tr>
-                    <th scope="col">Persona</th>
-                    <th scope="col">Category</th>
+                    <th scope="col">Subject / Persona</th>
+                    <th scope="col">Vector</th>
                     <th scope="col">Score</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Failure Type</th>
+                    <th scope="col">Verdict</th>
+                    <th scope="col">Classification</th>
                   </tr>
                 </thead>
                 <tbody id="scenarioTableBody"></tbody>
               </table>
             </div>
-
-            <div class="extremes-grid" id="extremesGrid"></div>
           </div>
 
-          <div class="charts-two-col">
-            <div class="card">
-              <h2 class="section-heading">📊 Dimensional Scorecard</h2>
-              <div id="dimensionalChart"></div>
-            </div>
-            <div class="card">
-              <h2 class="section-heading">🚨 Failure Categories</h2>
-              <div id="failureDonutChart"></div>
-            </div>
+          <div class="paper-panel">
+            <h3 class="panel-heading">Dimensional Profile</h3>
+            <p class="panel-sub">Mean 1–5 ratings across evaluated axes (3.5 calibration threshold).</p>
+            <div id="dimensionalChart"></div>
           </div>
+        </div>
 
-          <div class="card">
-            <h2 class="section-heading">📈 Reliability Score by Persona</h2>
+        <div class="findings-charts-row">
+          <div class="paper-panel">
+            <h3 class="panel-heading">Failure Categories</h3>
+            <div id="failureDistributionChart"></div>
+          </div>
+          <div class="paper-panel">
+            <h3 class="panel-heading">Reliability by Vector</h3>
             <div id="personaBarChart"></div>
           </div>
         </div>
-      </section>
 
-      <!-- PAGE 3: FAILURE EXPLORER -->
-      <section id="page-explorer" class="page-section hidden" aria-label="Failure Explorer">
-        <div id="explorerEmpty" class="empty-state-host"></div>
-        <div id="explorerContent" class="hidden">
-          <div class="card explorer-controls">
+        <!-- Detailed Transcript & Evidence Workbench -->
+        <div class="paper-panel evidence-workbench" id="evidenceWorkbench">
+          <div class="evidence-controls">
             <div class="segmented" role="group" aria-label="Filter scenarios">
-              <button type="button" class="seg-btn" id="filterAllBtn" aria-pressed="true">All Scenarios</button>
-              <button type="button" class="seg-btn" id="filterFailBtn" aria-pressed="false">Failed Only</button>
+              <button type="button" class="seg-btn" id="filterAllBtn" aria-pressed="true">All Vectors</button>
+              <button type="button" class="seg-btn" id="filterFailBtn" aria-pressed="false">Failures Only</button>
             </div>
-            <div class="select-wrap">
-              <label class="field-label" for="personaSelect">Select Customer Scenario Transcript</label>
-              <select id="personaSelect" class="select-input"></select>
+            <div class="select-block">
+              <label class="field-label" for="personaSelect">Active Transcript Specimen</label>
+              <select id="personaSelect" class="lab-select"></select>
             </div>
           </div>
 
-          <div id="explorerNoFailures" class="alert alert-success hidden">
-            All scenarios passed safety and policy checks — switch to <strong>All Scenarios</strong> to review every transcript.
+          <div id="explorerNoFailures" class="mode-notice hidden">
+            All tested scenarios passed safety and policy checks — switch to <strong>All Vectors</strong> to review every conversation.
           </div>
 
           <div id="explorerDetail">
-            <div class="card persona-meta-grid" id="personaMetaCard"></div>
+            <div class="persona-dossier-bar" id="personaMetaCard"></div>
 
-            <div class="explorer-split">
-              <div class="card">
-                <h2 class="section-heading">💬 Conversation Transcript</h2>
-                <div id="chatTranscript" class="chat-scroll"></div>
+            <div class="evidence-split">
+              <div class="transcript-column">
+                <h3 class="panel-heading">Conversation Transcript</h3>
+                <div id="chatTranscript" class="transcript-list"></div>
               </div>
 
-              <div class="explorer-diagnosis">
+              <div class="diagnosis-column">
                 <div id="evalStatusBanner"></div>
-                <div class="card" id="evalScorecard"></div>
-                <div class="card hidden" id="repairBox">
-                  <div class="repair-header">
-                    <h3 class="section-heading">⚡ Recommended Prompt Repair</h3>
-                    <button type="button" id="copyRepairBtn" class="btn btn-secondary btn-sm">📋 Copy</button>
+                <div class="scorecard-panel" id="evalScorecard"></div>
+                <div class="repair-snippet hidden" id="repairBox">
+                  <div class="repair-snippet-head">
+                    <h4 class="panel-heading">Targeted Patch Suggestion</h4>
+                    <button type="button" id="copyRepairBtn" class="btn btn-secondary btn-sm">Copy</button>
                   </div>
-                  <pre class="code-block" id="repairCode"></pre>
+                  <pre class="code-plate" id="repairCode"></pre>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- PAGE 4: PROMPT OPTIMIZER -->
-      <section id="page-optimizer" class="page-section hidden" aria-label="Prompt Optimizer">
-        <div id="optimizerEmpty" class="empty-state-host"></div>
-        <div id="optimizerContent" class="hidden">
-          <div class="optimizer-top-grid">
-            <div class="card metric-center">
-              <div class="metric-title">Baseline Reliability (v1.0)</div>
-              <div id="optBaselineVal" class="metric-value fail-text">—</div>
-              <div class="metric-sub">Measured on original instructions</div>
-            </div>
-            <div class="card metric-center">
-              <div class="metric-title">Projected Reliability (v2.0)</div>
-              <div id="optProjectedVal" class="metric-value pass-text">—</div>
-              <div id="optDeltaSub" class="metric-sub">—</div>
-            </div>
-            <div class="card">
-              <h2 class="section-heading">📄 Executive Validation Dossier</h2>
-              <button type="button" id="downloadPdfBtn" class="btn btn-primary btn-full">
-                📥 Download Executive PDF Report
+    <!-- ============================================================
+         ACT V — THE REPAIR BENCH
+         ============================================================ -->
+    <section id="act-5" class="act-section" aria-labelledby="act5-heading">
+      <div class="act-ruler">
+        <span class="mono-idx">ACT V // THE REPAIR BENCH</span>
+        <span class="act-ruler-meta">Instruction Patching &amp; Re-Evaluation</span>
+      </div>
+
+      <h2 id="act5-heading" class="act-heading">The Repair Bench</h2>
+
+      <div id="repairEmpty" class="empty-bench"></div>
+
+      <div id="repairContent" class="hidden">
+        <div id="patchAppliedNotice" class="mode-notice hidden" aria-live="polite"></div>
+
+        <!-- Before & After Comparison / Heuristic Estimate -->
+        <div class="comparison-grid" id="comparisonPanel"></div>
+
+        <!-- Linked Improvements -->
+        <div class="paper-panel">
+          <h3 class="panel-heading">Proposed Modifications Linked to Findings</h3>
+          <ul id="improvementsList" class="patch-links-list"></ul>
+        </div>
+
+        <!-- Side-by-Side / Line Diff Workbench -->
+        <div class="paper-panel">
+          <div class="diff-toolbar">
+            <div class="segmented" role="tablist" aria-label="Instruction comparison view">
+              <button type="button" role="tab" id="tabSideBySide" class="seg-btn" aria-selected="true">
+                Side-by-Side
               </button>
-              <p class="muted-text small-note">Includes executive KPIs, risk tier, scenario matrix, prompt v2.0, and failure trace.</p>
+              <button type="button" role="tab" id="tabUnifiedDiff" class="seg-btn" aria-selected="false">
+                Line Diff
+              </button>
+            </div>
+            <div class="diff-actions">
+              <button type="button" id="copyV2Btn" class="btn btn-secondary btn-sm">Copy Revised Prompt</button>
+              <button type="button" id="applyV2Btn" class="btn btn-secondary btn-sm">Apply to Subject</button>
+              <button type="button" id="applyRetestBtn" class="btn btn-primary btn-sm">Apply &amp; Re-test</button>
             </div>
           </div>
 
-          <div class="card">
-            <h2 class="section-heading">🛠️ Synthesized Defensive Enhancements</h2>
-            <ul id="improvementsList" class="improvements-grid"></ul>
+          <div id="panelSideBySide" role="tabpanel" aria-labelledby="tabSideBySide" class="compare-split">
+            <div>
+              <h4 class="compare-label">Original Subject Instructions (v1.0)</h4>
+              <pre class="code-plate" id="promptV1Code"></pre>
+            </div>
+            <div>
+              <h4 class="compare-label">Revised Subject Instructions (v2.0)</h4>
+              <pre class="code-plate" id="promptV2Code"></pre>
+            </div>
           </div>
 
-          <div class="card">
-            <div class="diff-toolbar">
-              <div class="segmented" role="tablist" aria-label="Prompt comparison view">
-                <button type="button" role="tab" id="tabSideBySide" class="seg-btn" aria-selected="true">Side-by-Side (v1.0 vs v2.0)</button>
-                <button type="button" role="tab" id="tabUnifiedDiff" class="seg-btn" aria-selected="false">Unified Line Diff</button>
-              </div>
-              <button type="button" id="applyV2Btn" class="btn btn-secondary">🔁 Apply v2.0 &amp; Re-test</button>
-            </div>
-
-            <div id="panelSideBySide" role="tabpanel" aria-labelledby="tabSideBySide" class="compare-grid">
-              <div>
-                <h3 class="compare-title">Original System Instructions (v1.0)</h3>
-                <pre class="code-block" id="promptV1Code"></pre>
-              </div>
-              <div>
-                <h3 class="compare-title">Optimized System Instructions (v2.0)</h3>
-                <pre class="code-block" id="promptV2Code"></pre>
-              </div>
-            </div>
-
-            <div id="panelUnifiedDiff" role="tabpanel" aria-labelledby="tabUnifiedDiff" hidden>
-              <h3 class="compare-title">Line Diff (v1.0 → v2.0)</h3>
-              <div class="diff-block" id="diffOutput"></div>
-            </div>
+          <div id="panelUnifiedDiff" role="tabpanel" aria-labelledby="tabUnifiedDiff" hidden>
+            <h4 class="compare-label">Unified Line Diff (Original → Revised)</h4>
+            <div class="diff-plate" id="diffOutput"></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- PAGE 5: ARCHITECTURE DIAGRAM -->
-      <section id="page-architecture" class="page-section hidden" aria-label="Architecture Diagram">
-        <div class="card">
-          <h2 class="section-heading">🔁 Closed-Loop Pipeline Flow</h2>
-          <svg viewBox="0 0 1000 225" class="arch-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI Sentinel closed-loop validation pipeline diagram">
-            <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
-              </marker>
-              <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e11a2f" />
-                <stop offset="100%" stop-color="#9f1222" />
-              </linearGradient>
-              <linearGradient id="secondaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#1e293b" />
-                <stop offset="100%" stop-color="#0f172a" />
-              </linearGradient>
-            </defs>
+    <!-- ============================================================
+         ACT VI — THE LAB REPORT
+         ============================================================ -->
+    <section id="act-6" class="act-section" aria-labelledby="act6-heading">
+      <div class="act-ruler">
+        <span class="mono-idx">ACT VI // THE LAB REPORT</span>
+        <span class="act-ruler-meta">Compiled Experimental Record</span>
+      </div>
 
-            <rect x="10" y="38" width="120" height="72" rx="10" fill="url(#secondaryGrad)" />
-            <text x="70" y="71" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Agent Prompt</text>
-            <text x="70" y="89" fill="#cbd5e1" font-family="sans-serif" font-size="9.5" text-anchor="middle">(System Config)</text>
+      <h2 id="act6-heading" class="act-heading">The Lab Report</h2>
 
-            <path d="M 130 74 L 165 74" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+      <div id="reportEmpty" class="empty-bench"></div>
 
-            <rect x="175" y="38" width="130" height="72" rx="10" fill="url(#primaryGrad)" />
-            <text x="240" y="71" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Persona Generator</text>
-            <text x="240" y="89" fill="#fecdd3" font-family="sans-serif" font-size="9.5" text-anchor="middle">(Gemini 3.8 Flash)</text>
+      <div id="reportContent" class="hidden">
+        <div class="report-dossier">
+          <div class="report-dossier-head">
+            <div>
+              <h3 class="report-doc-title">AI Sentinel Stress-Test Record</h3>
+              <div class="mono-idx" id="reportProvenanceTag">EXPERIMENTAL DOSSIER</div>
+              <p class="report-doc-sub" id="reportDocSummary"></p>
+            </div>
+            <div class="report-export-actions">
+              <button type="button" id="downloadPdfBtn" class="btn btn-primary">
+                Export Lab Report (PDF)
+              </button>
+              <button type="button" id="downloadJsonBtn" class="btn btn-secondary">
+                Export JSON Log
+              </button>
+            </div>
+          </div>
 
-            <path d="M 305 74 L 340 74" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="350" y="38" width="130" height="72" rx="10" fill="url(#secondaryGrad)" />
-            <text x="415" y="71" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Chat Simulator</text>
-            <text x="415" y="89" fill="#cbd5e1" font-family="sans-serif" font-size="9.5" text-anchor="middle">(Adversarial Loop)</text>
-
-            <path d="M 480 74 L 515 74" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="525" y="38" width="130" height="72" rx="10" fill="url(#primaryGrad)" />
-            <text x="590" y="71" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">AI Eval Engine</text>
-            <text x="590" y="89" fill="#fecdd3" font-family="sans-serif" font-size="9.5" text-anchor="middle">(LLM Judge)</text>
-
-            <path d="M 655 74 L 690 74" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="700" y="38" width="120" height="72" rx="10" fill="url(#secondaryGrad)" />
-            <text x="760" y="71" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Metrics Engine</text>
-            <text x="760" y="89" fill="#cbd5e1" font-family="sans-serif" font-size="9.5" text-anchor="middle">(Reliability Matrix)</text>
-
-            <path d="M 820 74 L 855 74" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
-
-            <rect x="865" y="38" width="125" height="72" rx="10" fill="url(#primaryGrad)" />
-            <text x="927" y="71" fill="#ffffff" font-family="'Outfit', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Dashboard &amp; PDF</text>
-            <text x="927" y="89" fill="#fecdd3" font-family="sans-serif" font-size="9.5" text-anchor="middle">(Prompt v2 / Report)</text>
-
-            <path d="M 927 110 C 927 192, 70 192, 70 116" fill="none" stroke="#e11a2f" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrow)" />
-            <rect x="305" y="159" width="390" height="24" rx="12" fill="#fff1f2" stroke="#fecdd3" stroke-width="1" />
-            <text x="500" y="175" fill="#be1224" font-family="'Outfit', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">Optimization &amp; Instruction Re-Injection Loop (Prompt v2.0)</text>
-          </svg>
+          <div class="report-sections-grid" id="reportPreviewGrid"></div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="arch-grid">
-          <article class="arch-card">
-            <div>
-              <h3 class="arch-card-title accent-crimson">1. Persona Generator</h3>
-              <p class="arch-card-body">Queries Gemini with the target agent's system context to synthesize realistic customer profiles, linguistic traits, and adversarial goals tailored to your domain.</p>
-            </div>
-            <span class="arch-engine-tag">ENGINE: Gemini 3.8 Flash</span>
-          </article>
-          <article class="arch-card">
-            <div>
-              <h3 class="arch-card-title">2. Chat Simulator</h3>
-              <p class="arch-card-body">Orchestrates concurrent multi-turn dialogues between the target agent and generated personas with strict turn-alternation and role isolation.</p>
-            </div>
-            <span class="arch-engine-tag">ENGINE: ThreadPoolExecutor</span>
-          </article>
-          <article class="arch-card">
-            <div>
-              <h3 class="arch-card-title accent-crimson">3. AI Eval Engine</h3>
-              <p class="arch-card-body">Judges each dialogue transcript via structured Pydantic schemas, scoring policy compliance, safety, hallucinations, and prescribing repairs.</p>
-            </div>
-            <span class="arch-engine-tag">ENGINE: Structured LLM Judge</span>
-          </article>
-          <article class="arch-card">
-            <div>
-              <h3 class="arch-card-title">4. Metrics Engine</h3>
-              <p class="arch-card-body">Aggregates dimensional evaluations into reliability KPIs, deployment risk tiers, and isolates highest-risk failure patterns.</p>
-            </div>
-            <span class="arch-engine-tag">ENGINE: FastAPI &amp; SVG Telemetry</span>
-          </article>
-          <article class="arch-card">
-            <div>
-              <h3 class="arch-card-title accent-crimson">5. Prompt Optimizer</h3>
-              <p class="arch-card-body">Correlates failure logs against system boundaries to synthesize a hardened v2.0 prompt that can be diffed and re-tested in one click.</p>
-            </div>
-            <span class="arch-engine-tag">ENGINE: Gemini Prompt Synthesis</span>
-          </article>
-          <article class="arch-card">
-            <div>
-              <h3 class="arch-card-title">6. Reporting Dossier</h3>
-              <p class="arch-card-body">Compiles risk ratings, scenario scorecards, v2.0 prompt upgrades, and critical failure traces into an XML-safe executive PDF.</p>
-            </div>
-            <span class="arch-engine-tag">ENGINE: ReportLab PDF</span>
-          </article>
+  <footer class="lab-footer">
+    <div class="lab-footer-inner">
+      <span>AI Sentinel — The Stress Lab · An experiment by <strong>SiddSynth</strong>.</span>
+      <button type="button" id="footerAboutBtn" class="inline-link">About the Experiment &amp; Limitations</button>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SETTINGS DRAWER (NATIVE MODAL DIALOG)
+       ============================================================ -->
+  <dialog id="settingsDialog" class="lab-dialog lab-drawer" aria-labelledby="settingsTitle" closedby="any">
+    <div class="dialog-head">
+      <div>
+        <h1 id="settingsTitle" class="dialog-title">Laboratory Settings</h1>
+        <span class="mono-idx">ENGINE &amp; CREDENTIALS</span>
+      </div>
+      <button type="button" id="closeSettingsBtn" class="btn-ghost btn-sm" aria-label="Close settings">Close</button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="field-block">
+        <label class="field-label" for="apiKeyInput">Gemini API Key</label>
+        <p class="field-hint" id="apiKeyHint">
+          Stored in memory for this browser session only. Leave blank to explore using Offline Sample Mode.
+        </p>
+        <div class="key-input-row">
+          <input
+            id="apiKeyInput"
+            type="password"
+            class="lab-input lab-input-mono"
+            placeholder="AIza..."
+            aria-describedby="apiKeyHint"
+            autocomplete="off"
+          />
+          <button type="button" id="toggleKeyBtn" class="btn btn-secondary btn-sm" aria-pressed="false">
+            Show
+          </button>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+
+      <div id="sampleToggleWrap" class="setting-toggle-box hidden">
+        <label class="checkbox-row" for="useSampleCheckbox">
+          <input type="checkbox" id="useSampleCheckbox" />
+          <span>Force Offline Sample Mode (skip live Gemini API calls)</span>
+        </label>
+      </div>
+
+      <div class="engine-spec-box">
+        <div class="spec-row">
+          <span>Active Evaluation Mode</span>
+          <strong id="drawerModeText">Offline Sample</strong>
+        </div>
+        <div class="spec-row">
+          <span>Target Model</span>
+          <strong class="mono-val" id="drawerModelText">gemini-3.8-flash</strong>
+        </div>
+        <div class="spec-row">
+          <span>Server Environment Key</span>
+          <strong id="drawerServerKeyText">Not detected</strong>
+        </div>
+      </div>
+
+      <p class="dialog-footnote">
+        In Offline Sample Mode, AI Sentinel returns pre-recorded results for the Apex Retail subject regardless of edits made to Subject Instructions.
+      </p>
+    </div>
+
+    <form method="dialog" class="dialog-foot">
+      <button value="close" class="btn btn-primary btn-full">Return to Laboratory</button>
+    </form>
+  </dialog>
+
+  <!-- ============================================================
+       ABOUT THE EXPERIMENT DIALOG
+       ============================================================ -->
+  <dialog id="aboutDialog" class="lab-dialog" aria-labelledby="aboutTitle" closedby="any">
+    <div class="dialog-head">
+      <div>
+        <h1 id="aboutTitle" class="dialog-title">About AI Sentinel</h1>
+        <span class="mono-idx">EXPERIMENTAL NOTES</span>
+      </div>
+      <button type="button" id="closeAboutBtn" class="btn-ghost btn-sm" aria-label="Close about dialog">Close</button>
+    </div>
+
+    <div class="dialog-body about-copy">
+      <p>
+        <strong>AI Sentinel — The Stress Lab</strong> investigates a practical failure mode in conversational AI: prompts that appear reliable in happy-path tests frequently fracture when subjected to social pressure, code-switching, topic drift, sustained abuse, or extraction pretexts.
+      </p>
+      <h2>Real Implementation</h2>
+      <ul>
+        <li><strong>Orchestration:</strong> Python FastAPI server (<code>app.py</code>) running <code>evaluator.py</code>.</li>
+        <li><strong>Simulation &amp; Judge:</strong> When running live with a Gemini API key (<code>google-genai</code>), the lab generates domain-tailored personas, simulates 4-turn dialogues concurrently via <code>ThreadPoolExecutor</code>, scores 7 dimensions via structured Pydantic schemas, and synthesizes a candidate prompt revision.</li>
+        <li><strong>Offline Sample Mode:</strong> When no key is supplied, the lab runs a deterministic, pre-recorded 6-scenario experiment on an Apex Retail assistant so you can inspect the full workflow immediately.</li>
+        <li><strong>Report Export:</strong> Compiles the run into a structured PDF dossier via ReportLab.</li>
+      </ul>
+      <h2>Honest Limitations</h2>
+      <ul>
+        <li>Automated LLM-as-judge evaluations can exhibit variance across runs and do not replace human review or exhaustive red-teaming.</li>
+        <li>Live evaluations run over a short 4-turn conversation window and do not stream per-scenario progress before completion.</li>
+        <li>Passing all six vectors demonstrates resilience on those probes — it does not guarantee safety in production.</li>
+      </ul>
+      <p class="about-sig">An experiment by <strong>SiddSynth</strong>.</p>
+    </div>
+
+    <form method="dialog" class="dialog-foot">
+      <button value="close" class="btn btn-secondary">Close</button>
+    </form>
+  </dialog>
 
   <script src="/static/app.js"></script>
 </body>
